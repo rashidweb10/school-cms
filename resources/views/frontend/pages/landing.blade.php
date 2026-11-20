@@ -362,95 +362,47 @@
             </div>
         </div>
         <div class="row">
-            <!-- Box 1 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Scholars School, Kavesar, Thane</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/2025/07/erwiiqf2HoXtZoS39uageNKNsChEr0SWodaTrARK.jpg') }}"
-                     alt="Academic Excellence"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 121  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 4334
-                </p>
-            </div>
-            <!-- Box 2 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Scholars School, Kolshet, Thane</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/s4/2025/09/8Sx76yToVV54h4OISu7DBSS0jdYu2xA11hyZnK9D.jpg') }}"
-                     alt="Modern Infrastructure"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 68  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 1332
-                </p>
-            </div>
-            <!-- Box 3 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Scholars School, Vasant Lawns, Thane</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/s3/2025/09/vRxyME6FWIOazGm5qEMZ8kCpg0w8bIRs8L4ZXeBa.jpg') }}"
-                     alt="Sports & Activities"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 117  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 2425
-                </p>
-            </div>
-            <!-- Box 4 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon International School, Rodas, Thane</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/s7/2025/09/OArbKTf1ktYlkL0KAgbRPgdwZp7xChq9c0tYdOA7.jpg') }}"
-                     alt="Experienced Faculty"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 49  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 690
-                </p>
-            </div>
-        </div>
-        <hr>
-    </div>
-</section>
-
-<section style="background:#fff;">
-    <div class="container">
-        <div class="row">
-            <!-- Box 1 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Scholars School, Airoli, Navi Mumbai</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/s5/2025/08/93LbTpUpuyXusYH1jQpYwMY7KctU77vqykSehYig.jpg') }}"
-                     alt="Academic Excellence"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 147  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 2644
-                </p>
-            </div>
-            <!-- Box 2 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Public School, Airoli Sector 19, Navi Mumbai</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/s6/2025/09/dvJejoYPIYdmTd8DJkFfvyp5XkfgERTt6r7AhV3Y.jpg') }}"
-                     alt="Modern Infrastructure"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 205  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 4743
-                </p>
-            </div>
-            <!-- Box 3 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Public School, Airoli Sector 3, Navi Mumbai</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/a/2025/09/6aUGAmguhHEMwok8FcXotnt9EbdzjOK87yr8dWRE.jpg') }}"
-                     alt="Sports & Activities"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 12  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 79
-                </p>
-            </div>
-            <!-- Box 4 -->
-            <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:50px;">
-                <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">New Horizon Public School, New Panvel</p>
-                <img src="{{ asset('https://www.newhorizonschools.org/storage/uploads/s8/2025/09/H5Lde8ixPZUyUrUVSmzlja10uvkPWFvtHix3bEGJ.jpg') }}"
-                     alt="Experienced Faculty"
-                     style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
-                <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
-                    Teachers: 227  &nbsp;&nbsp; | &nbsp;&nbsp;  Students: 6178
-                </p>
-                
-            </div>
+            @forelse($schools as $school)
+                @php
+                    $schoolName = $school->name;
+                    $landingImage = optional($school->meta->firstWhere('meta_key', 'landing_image'))->meta_value
+                        ?: $school->logo;
+                    $landingImageUrl = $landingImage
+                        ? (filter_var($landingImage, FILTER_VALIDATE_URL)
+                            ? $landingImage
+                            : central_asset(uploaded_asset($landingImage)))
+                        : null;
+                    $teacherCount = optional($school->meta->firstWhere('meta_key', 'teacher_count'))->meta_value;
+                    $studentCount = optional($school->meta->firstWhere('meta_key', 'student_count'))->meta_value;
+                @endphp
+                @if($schoolName)
+                    <div class="col-lg-3 col-md-6 col-6 text-center" style="margin-bottom:25px;">
+                        <p style="font-size:18px; color:#000; font-weight:500; margin-bottom:20px;">{{ $schoolName }}</p>
+                        @if($landingImageUrl)
+                            <img src="{{ $landingImageUrl }}"
+                                 alt="{{ $schoolName }}"
+                                 style="width:100%; height:220px; object-fit:cover; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
+                        @endif
+                        @if($teacherCount !== null || $studentCount !== null)
+                            <p style="margin-top:20px; font-size:17px; font-weight:500; color:#000; line-height:22px;">
+                                @if($teacherCount !== null && $teacherCount !== '')
+                                    Teachers: {{ number_format((int) $teacherCount) }}
+                                @endif
+                                @if(($teacherCount !== null && $teacherCount !== '') && ($studentCount !== null && $studentCount !== ''))
+                                    &nbsp;&nbsp; | &nbsp;&nbsp;
+                                @endif
+                                @if($studentCount !== null && $studentCount !== '')
+                                    Students: {{ number_format((int) $studentCount) }}
+                                @endif
+                            </p>
+                        @endif
+                    </div>
+                @endif
+            @empty
+                <div class="col-12 text-center">
+                    <p class="text-muted mb-0">No schools are available.</p>
+                </div>
+            @endforelse
         </div>
     </div>
 </section>

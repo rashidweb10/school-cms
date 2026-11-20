@@ -68,6 +68,26 @@
                 <div class="card-body">
                     <h5 class="text-uppercase bg-light p-2 mt-0 mb-3">Additional Information</h5>
                     <div class="mb-3 form-group">
+                        <label for="meta-landing-image" class="form-label">{{ __('Landing Page School Image') }}</label>
+                        <div class="input-group" data-toggle="aizuploader" data-type="image" data-multiple="false">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                            </div>
+                            <div class="form-control file-amount">{{ __('Choose File') }}</div>
+                            <input type="hidden" id="meta-landing-image" name="meta[landing_image]" value="{{ old('meta.landing_image', $pageData->meta->where('meta_key', 'landing_image')->first()->meta_value ?? '') }}" class="selected-files">
+                        </div>
+                        <div class="file-preview box sm"></div>
+                        <small class="text-muted">Defaults to the school logo on the landing page.</small>
+                    </div>
+                    <div class="mb-3 form-group">
+                        <label for="meta-teacher-count" class="form-label">Teacher Count</label>
+                        <input type="number" min="0" class="form-control" id="meta-teacher-count" name="meta[teacher_count]" value="{{ old('meta.teacher_count', $pageData->meta->where('meta_key', 'teacher_count')->first()->meta_value ?? '') }}" placeholder="e.g. 121">
+                    </div>
+                    <div class="mb-3 form-group">
+                        <label for="meta-student-count" class="form-label">Student Count</label>
+                        <input type="number" min="0" class="form-control" id="meta-student-count" name="meta[student_count]" value="{{ old('meta.student_count', $pageData->meta->where('meta_key', 'student_count')->first()->meta_value ?? '') }}" placeholder="e.g. 4334">
+                    </div>
+                    <div class="mb-3 form-group">
                         <label for="meta-email2" class="form-label">Secondary Email</label>
                         <input type="email" class="form-control" id="meta-email2" name="meta[email2]" value="{{ old('meta.email2', $pageData->meta->where('meta_key', 'email2')->first()->meta_value ?? '') }}" placeholder="">
                     </div>   
