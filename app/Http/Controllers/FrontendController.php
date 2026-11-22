@@ -22,7 +22,13 @@ class FrontendController extends Controller
         ->firstOrFail();
         
         if(config('custom.school_id') == 1){
-            $schools = Company::with('meta')->whereNot('id', 1)->where('is_active', 1)->get();
+            $schools = Company::with('meta')->whereNot('id', 1)->where('is_active', 1)->get()
+                ->sortBy(function ($school) {
+                    $sortOrder = optional($school->meta->firstWhere('meta_key', 'sort_order'))->meta_value;
+
+                    return ($sortOrder === null || $sortOrder === '') ? PHP_INT_MAX : (int) $sortOrder;
+                })
+                ->values();
             return view('frontend.pages.landing', compact('pageData', 'schools'));
         }
         return view('frontend.pages.home', compact('pageData'));

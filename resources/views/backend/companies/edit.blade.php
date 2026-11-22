@@ -68,6 +68,11 @@
                 <div class="card-body">
                     <h5 class="text-uppercase bg-light p-2 mt-0 mb-3">Additional Information</h5>
                     <div class="mb-3 form-group">
+                        <label for="meta-sort-order" class="form-label">Sort Order</label>
+                        <input type="number" min="0" class="form-control" id="meta-sort-order" name="meta[sort_order]" value="{{ old('meta.sort_order', $pageData->meta->where('meta_key', 'sort_order')->first()->meta_value ?? '') }}" placeholder="e.g. 1">
+                        <small class="text-muted">Lower numbers appear first on the landing page school list. Leave blank to show last.</small>
+                    </div>
+                    <div class="mb-3 form-group">
                         <label for="meta-landing-image" class="form-label">{{ __('Landing Page School Image') }}</label>
                         <div class="input-group" data-toggle="aizuploader" data-type="image" data-multiple="false">
                             <div class="input-group-prepend">

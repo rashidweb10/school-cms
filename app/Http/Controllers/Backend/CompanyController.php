@@ -120,7 +120,7 @@ class CompanyController extends Controller
                     $existingMeta->update(['meta_value' => $value]);
                 } else {
                     // If the meta key does not exist, create a new record only if $value is not empty
-                    if (!empty($value)) {
+                    if ($value !== null && $value !== '') {
                         $company->meta()->create([
                             'meta_key' => $key,
                             'meta_value' => $value
