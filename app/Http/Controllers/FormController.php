@@ -20,7 +20,7 @@ class FormController extends Controller
 
         if ($formName === 'landing') {
             $utmSource = strtolower(trim((string) ($validatedData['utm_source'] ?? '')));
-            $validatedData['utm_source'] = in_array($utmSource, ['marketing', 'walk-in', 'website'], true)
+            $validatedData['utm_source'] = in_array($utmSource, ['marketing', 'walk-in', 'walk-inn', 'website'], true)
                 ? $utmSource
                 : 'website';
         }
