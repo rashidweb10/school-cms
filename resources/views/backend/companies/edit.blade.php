@@ -164,12 +164,14 @@
                             $footerPdfRows = [];
                             $oldTitles = data_get($oldFooterPdfs, 'title', []);
                             $oldFiles = data_get($oldFooterPdfs, 'file', []);
-                            $rowCount = max(count($oldTitles), count($oldFiles));
+                            $oldUrls = data_get($oldFooterPdfs, 'url', []);
+                            $rowCount = max(count($oldTitles), count($oldFiles), count($oldUrls));
 
                             for ($index = 0; $index < $rowCount; $index++) {
                                 $footerPdfRows[] = [
                                     'title' => $oldTitles[$index] ?? '',
                                     'file' => $oldFiles[$index] ?? '',
+                                    'url' => $oldUrls[$index] ?? '',
                                 ];
                             }
                         } else {
@@ -178,7 +180,7 @@
                     @endphp
                     <div class="mb-3 form-group">
                         <label class="form-label">Footer PDFs</label>
-                        <small class="form-text text-muted d-block mb-2">Add titled PDF links under Newsletter &amp; Magazine in the website footer.</small>
+                        <small class="form-text text-muted d-block mb-2">Add a title and either a URL or PDF. The URL is used when both are provided.</small>
                         <div class="footer-pdfs-target">
                             @foreach($footerPdfRows as $footerPdf)
                                 <div class="row align-items-end remove-parent mb-2">
@@ -187,13 +189,17 @@
                                         <input type="text" name="meta[footer_pdfs][title][]" value="{{ $footerPdf['title'] ?? '' }}" class="form-control" maxlength="200" placeholder="Enter title" required>
                                     </div>
                                     <div class="col-md">
+                                        <label class="form-label">URL</label>
+                                        <input type="url" name="meta[footer_pdfs][url][]" value="{{ $footerPdf['url'] ?? '' }}" class="form-control" maxlength="2048" placeholder="https://example.com">
+                                    </div>
+                                    <div class="col-md">
                                         <label class="form-label">PDF File</label>
                                         <div class="input-group" data-toggle="aizuploader" data-type="document" data-multiple="false">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
                                             </div>
                                             <div class="form-control file-amount">{{ __('Choose File') }}</div>
-                                            <input type="hidden" name="meta[footer_pdfs][file][]" value="{{ $footerPdf['file'] ?? '' }}" class="selected-files" required>
+                                            <input type="hidden" name="meta[footer_pdfs][file][]" value="{{ $footerPdf['file'] ?? '' }}" class="selected-files">
                                         </div>
                                         <div class="file-preview box sm"></div>
                                     </div>
@@ -216,13 +222,17 @@
                                         <input type="text" name="meta[footer_pdfs][title][]" class="form-control" maxlength="200" placeholder="Enter title" required>
                                     </div>
                                     <div class="col-md">
+                                        <label class="form-label">URL</label>
+                                        <input type="url" name="meta[footer_pdfs][url][]" class="form-control" maxlength="2048" placeholder="https://example.com">
+                                    </div>
+                                    <div class="col-md">
                                         <label class="form-label">PDF File</label>
                                         <div class="input-group" data-toggle="aizuploader" data-type="document" data-multiple="false">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
                                             </div>
                                             <div class="form-control file-amount">{{ __('Choose File') }}</div>
-                                            <input type="hidden" name="meta[footer_pdfs][file][]" class="selected-files" required>
+                                            <input type="hidden" name="meta[footer_pdfs][file][]" class="selected-files">
                                         </div>
                                         <div class="file-preview box sm"></div>
                                     </div>

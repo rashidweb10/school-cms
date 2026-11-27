@@ -48,8 +48,8 @@
           @if(!empty($footerPdfs))
           <ul class="footer-menu">
             @foreach($footerPdfs as $item)
-              @if(!empty($item['title']) && !empty($item['file']))
-                <li><a href="{{ central_asset(uploaded_asset($item['file'])) }}" target="_blank" rel="noopener">{{ $item['title'] }}</a></li>
+              @if(!empty($item['title']) && (!empty($item['url']) || !empty($item['file'])))
+                <li><a href="{{ !empty($item['url']) ? $item['url'] : central_asset(uploaded_asset($item['file'])) }}" target="_blank" rel="noopener">{{ $item['title'] }}</a></li>
               @endif
             @endforeach
           </ul>

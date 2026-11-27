@@ -99,28 +99,33 @@ class CompanyController extends Controller
             'meta.footer_pdfs' => 'sometimes|array',
             'meta.footer_pdfs.title' => 'sometimes|array',
             'meta.footer_pdfs.title.*' => 'required|string|max:200',
-            'meta.footer_pdfs.file' => 'sometimes|array',
-            'meta.footer_pdfs.file.*' => 'required|integer',
+            // 'meta.footer_pdfs.file' => 'sometimes|array',
+            // 'meta.footer_pdfs.file.*' => 'nullable|integer',
+            // 'meta.footer_pdfs.url' => 'sometimes|array',
+            // 'meta.footer_pdfs.url.*' => 'nullable|url|max:2048',
         ]);
 
         $pdfTitles = array_values($request->input('meta.footer_pdfs.title', []));
         $pdfFileIds = array_values($request->input('meta.footer_pdfs.file', []));
+        $pdfUrls = array_values($request->input('meta.footer_pdfs.url', []));
 
-        if (count($pdfTitles) !== count($pdfFileIds)) {
+        if (count($pdfTitles) !== count($pdfFileIds) || count($pdfTitles) !== count($pdfUrls)) {
             throw ValidationException::withMessages([
-                'meta.footer_pdfs' => 'Each footer PDF must have both a title and a file.',
+                'meta.footer_pdfs' => 'Each footer link must have a title and a URL or PDF file.',
             ]);
         }
 
-        if ($pdfFileIds) {
-            $uploadsQuery = Upload::whereIn('id', array_map('intval', $pdfFileIds));
+        $selectedFileIds = array_values(array_filter($pdfFileIds, fn ($fileId) => $fileId !== null && $fileId !== ''));
+
+        if ($selectedFileIds) {
+            $uploadsQuery = Upload::whereIn('id', array_map('intval', $selectedFileIds));
 
             if (auth()->user()->role_id != 1) {
                 $uploadsQuery->whereIn('user_id', [auth()->id(), 1]);
             }
 
             $uploads = $uploadsQuery->get(['id', 'extension']);
-            $uniqueFileIds = array_unique(array_map('intval', $pdfFileIds));
+            $uniqueFileIds = array_unique(array_map('intval', $selectedFileIds));
 
             if (
                 $uploads->count() !== count($uniqueFileIds)
@@ -134,9 +139,19 @@ class CompanyController extends Controller
 
         $footerPdfs = [];
         foreach ($pdfTitles as $index => $title) {
+            $url = trim((string) ($pdfUrls[$index] ?? ''));
+            $fileId = $pdfFileIds[$index] ?? null;
+
+            if ($url === '' && ($fileId === null || $fileId === '')) {
+                throw ValidationException::withMessages([
+                    'meta.footer_pdfs' => 'Each footer link must have a URL or PDF file.',
+                ]);
+            }
+
             $footerPdfs[] = [
                 'title' => trim($title),
-                'file' => (int) $pdfFileIds[$index],
+                'file' => ($fileId === null || $fileId === '') ? null : (int) $fileId,
+                'url' => $url !== '' ? $url : null,
             ];
         }
 
