@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\Company;
+use App\Models\Upload;
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 
 class CompanyController extends Controller
 {
@@ -93,6 +95,51 @@ class CompanyController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'meta.footer_pdfs' => 'sometimes|array',
+            'meta.footer_pdfs.title' => 'sometimes|array',
+            'meta.footer_pdfs.title.*' => 'required|string|max:200',
+            'meta.footer_pdfs.file' => 'sometimes|array',
+            'meta.footer_pdfs.file.*' => 'required|integer',
+        ]);
+
+        $pdfTitles = array_values($request->input('meta.footer_pdfs.title', []));
+        $pdfFileIds = array_values($request->input('meta.footer_pdfs.file', []));
+
+        if (count($pdfTitles) !== count($pdfFileIds)) {
+            throw ValidationException::withMessages([
+                'meta.footer_pdfs' => 'Each footer PDF must have both a title and a file.',
+            ]);
+        }
+
+        if ($pdfFileIds) {
+            $uploadsQuery = Upload::whereIn('id', array_map('intval', $pdfFileIds));
+
+            if (auth()->user()->role_id != 1) {
+                $uploadsQuery->whereIn('user_id', [auth()->id(), 1]);
+            }
+
+            $uploads = $uploadsQuery->get(['id', 'extension']);
+            $uniqueFileIds = array_unique(array_map('intval', $pdfFileIds));
+
+            if (
+                $uploads->count() !== count($uniqueFileIds)
+                || $uploads->contains(fn ($upload) => strtolower($upload->extension ?? '') !== 'pdf')
+            ) {
+                throw ValidationException::withMessages([
+                    'meta.footer_pdfs' => 'Please choose a valid PDF file for each footer link.',
+                ]);
+            }
+        }
+
+        $footerPdfs = [];
+        foreach ($pdfTitles as $index => $title) {
+            $footerPdfs[] = [
+                'title' => trim($title),
+                'file' => (int) $pdfFileIds[$index],
+            ];
+        }
+
         try {     
             $company = Company::findOrFail($id);
         
@@ -112,6 +159,10 @@ class CompanyController extends Controller
             $metaFields = $request->input('meta', []); // Get all meta fields from the request
 
             foreach ($metaFields as $key => $value) {
+                if ($key === 'footer_pdfs') {
+                    continue;
+                }
+
                 // Check if the meta key exists for the current company
                 $existingMeta = $company->meta()->where('meta_key', $key)->first();
             
@@ -128,6 +179,15 @@ class CompanyController extends Controller
                     }
                 }
             }            
+
+            if ($footerPdfs) {
+                $company->meta()->updateOrCreate(
+                    ['meta_key' => 'footer_pdfs'],
+                    ['meta_value' => json_encode($footerPdfs)]
+                );
+            } else {
+                $company->meta()->where('meta_key', 'footer_pdfs')->delete();
+            }
 
             return redirect()->route('companies.edit', $company->id)->with('success', 'Company details updated successfully!');
 

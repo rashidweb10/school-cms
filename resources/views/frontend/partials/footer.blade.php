@@ -41,22 +41,19 @@
       <div class="col-md-3 paddlft60 pt-3 pt-md-0">
         <div class="col-lg-12">
           <h4 class="roboto">Newsletter & Magazine</h4>
-          @php 
-            $newsletter = DB::table('pages')->where('is_active', 1)
-              ->where('layout', 'newsletter')
-              ->where('company_id', config('custom.school_id'))
-              ->orderBy('id', 'desc')
-              ->get();                                    
+          @php
+            $footerPdfs = json_decode(get_setting('footer_pdfs', '[]'), true);
+            $footerPdfs = is_array($footerPdfs) ? $footerPdfs : [];
           @endphp 
-          {{-- @if(config('custom.school_id') != 9) --}}
-          @if($newsletter->isNotEmpty())          
+          @if(!empty($footerPdfs))
           <ul class="footer-menu">
-            @foreach($newsletter as $item)
-              <li><a href="{{ url($item->slug) }}">{{ $item->title }}</a></li>
+            @foreach($footerPdfs as $item)
+              @if(!empty($item['title']) && !empty($item['file']))
+                <li><a href="{{ central_asset(uploaded_asset($item['file'])) }}" target="_blank" rel="noopener">{{ $item['title'] }}</a></li>
+              @endif
             @endforeach
           </ul>
           @endif
-          {{-- @endif --}}
         </div>
       </div>
 

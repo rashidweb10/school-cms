@@ -155,6 +155,90 @@
                         <input type="text" class="form-control" id="meta-brochure_url" name="meta[brochure_url]" value="{{ old('meta.brochure_url', $pageData->meta->where('meta_key', 'brochure_url')->first()->meta_value ?? '') }}" placeholder="">
                     </div> 
 
+                    @php
+                        $storedFooterPdfs = json_decode($pageData->meta->where('meta_key', 'footer_pdfs')->first()->meta_value ?? '[]', true);
+                        $storedFooterPdfs = is_array($storedFooterPdfs) ? $storedFooterPdfs : [];
+                        $oldFooterPdfs = old('meta.footer_pdfs');
+
+                        if (session()->hasOldInput()) {
+                            $footerPdfRows = [];
+                            $oldTitles = data_get($oldFooterPdfs, 'title', []);
+                            $oldFiles = data_get($oldFooterPdfs, 'file', []);
+                            $rowCount = max(count($oldTitles), count($oldFiles));
+
+                            for ($index = 0; $index < $rowCount; $index++) {
+                                $footerPdfRows[] = [
+                                    'title' => $oldTitles[$index] ?? '',
+                                    'file' => $oldFiles[$index] ?? '',
+                                ];
+                            }
+                        } else {
+                            $footerPdfRows = $storedFooterPdfs;
+                        }
+                    @endphp
+                    <div class="mb-3 form-group">
+                        <label class="form-label">Footer PDFs</label>
+                        <small class="form-text text-muted d-block mb-2">Add titled PDF links under Newsletter &amp; Magazine in the website footer.</small>
+                        <div class="footer-pdfs-target">
+                            @foreach($footerPdfRows as $footerPdf)
+                                <div class="row align-items-end remove-parent mb-2">
+                                    <div class="col-md">
+                                        <label class="form-label">Title</label>
+                                        <input type="text" name="meta[footer_pdfs][title][]" value="{{ $footerPdf['title'] ?? '' }}" class="form-control" maxlength="200" placeholder="Enter title" required>
+                                    </div>
+                                    <div class="col-md">
+                                        <label class="form-label">PDF File</label>
+                                        <div class="input-group" data-toggle="aizuploader" data-type="document" data-multiple="false">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                            </div>
+                                            <div class="form-control file-amount">{{ __('Choose File') }}</div>
+                                            <input type="hidden" name="meta[footer_pdfs][file][]" value="{{ $footerPdf['file'] ?? '' }}" class="selected-files" required>
+                                        </div>
+                                        <div class="file-preview box sm"></div>
+                                    </div>
+                                    <div class="col-md-auto">
+                                        <button type="button" class="btn btn-icon btn-circle btn-soft-danger" data-toggle="remove-parent" data-parent=".remove-parent">
+                                            <i class="ti ti-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        <button
+                            type="button"
+                            class="mt-1 btn btn-soft-success btn-icon w-100"
+                            data-toggle="add-more"
+                            data-content='
+                                <div class="row align-items-end remove-parent mb-2">
+                                    <div class="col-md">
+                                        <label class="form-label">Title</label>
+                                        <input type="text" name="meta[footer_pdfs][title][]" class="form-control" maxlength="200" placeholder="Enter title" required>
+                                    </div>
+                                    <div class="col-md">
+                                        <label class="form-label">PDF File</label>
+                                        <div class="input-group" data-toggle="aizuploader" data-type="document" data-multiple="false">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                            </div>
+                                            <div class="form-control file-amount">{{ __('Choose File') }}</div>
+                                            <input type="hidden" name="meta[footer_pdfs][file][]" class="selected-files" required>
+                                        </div>
+                                        <div class="file-preview box sm"></div>
+                                    </div>
+                                    <div class="col-md-auto">
+                                        <button type="button" class="btn btn-icon btn-circle btn-soft-danger" data-toggle="remove-parent" data-parent=".remove-parent">
+                                            <i class="ti ti-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            '
+                            data-target=".footer-pdfs-target">
+                            <i class="ti ti-plus"></i>
+                            <span class="ml-2">Add PDF</span>
+                        </button>
+                    </div>
+
                     <div class="mb-3 form-group">
                         <label for="meta-company-breadcrumb" class="form-label">{{ __('Page Breadcrumb') }}</label>
                         <div class="input-group" data-toggle="aizuploader" data-type="image" data-multiple="false">
