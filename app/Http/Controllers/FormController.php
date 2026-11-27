@@ -56,7 +56,7 @@ class FormController extends Controller
         //     ->queue(new FormSubmissionMail($formName, $validatedData));
 
         //$recipientEmail = [$recipientEmail, 'enquiry@newhorizonsms.org'];
-        $recipientEmail = ['enquiry@newhorizonsms.org']; //enquiry@newhorizonsms.org test.mail@newhorizonsms.org
+        $recipientEmail = ['enquiry@newhorizonsms.com']; //
 
         if($formName == 'career') {
             $recipientEmail = ['hr@newhorizonsms.com']; //hr@newhorizonsms.org test.mail@newhorizonsms.org
