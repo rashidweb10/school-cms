@@ -17,6 +17,14 @@ class FormController extends Controller
 
         $validationRules = $this->getValidationRules($formName);
         $validatedData = $request->validate($validationRules);
+
+        if ($formName === 'landing') {
+            $utmSource = strtolower(trim((string) ($validatedData['utm_source'] ?? '')));
+            $validatedData['utm_source'] = in_array($utmSource, ['marketing', 'walk-in', 'website'], true)
+                ? $utmSource
+                : 'website';
+        }
+
         // Handle file upload for resume if present
         if ($request->hasFile('resume')) {
             //$resumePath = $request->file('resume')->store('uploads/resumes', 'public');
@@ -89,7 +97,7 @@ class FormController extends Controller
                 "ClassMasterID"    => $request->input('class_id'),
                 "EnquiryChannelID" => $request->input('enquiry_channel_id'),
                 "GenderID"         => 3,
-                "UtmSource"        => $request->filled('utm_source') ? $request->input('utm_source') : 'website',
+                "UtmSource"        => $validatedData['utm_source'],
                 "UtmMedium"        => "",
                 "UtmCampaign"      => "",
                 "UtmTerm"          => "",
