@@ -85,10 +85,12 @@ header li a {
     color: #555 !important;
     font-weight: 500;
 }
+
 .top_position {
     position: absolute;
     width: 100%;
-        background: linear-gradient(180deg, #00000000 0%, #00000045 40%, #000000 50%, #0000000a 100%);
+        background: linear-gradient(180deg, #fff 0%, #fff45 40%, #fff 50%, #fffa 100%);
+        /*background: linear-gradient(180deg, #00000000 0%, #00000045 40%, #000000 50%, #0000000a 100%);*/
 z-index: 9;
 
     }
@@ -98,7 +100,7 @@ header .container-fluid {
 header {
     position: relative;
     z-index: 99;
-    border-bottom: 6px solid #fccf00;
+   /* border-bottom: 6px solid #fff;*/
     padding: 0px 0px;
 }
 .header_section_top p {
@@ -157,7 +159,7 @@ header li.nav-item.dropdown li:last-child a {
     .navbar-expand-lg .navbar-nav .nav-link {
           border-radius: 0px;
     position: relative;
-    color: #fff !important;
+    color: #000 !important;
     font-weight: 500;
     padding-left: 15px !important;
     padding-right: 15px !important;
@@ -1845,7 +1847,7 @@ ul.about_listing li img {
     position: relative;
     top: -2px;
     left: -4px;
-    filter: grayscale(0%);
+    filter: grayscale(100%) contrast(0%) brightness(0);
 }
 
 .position_tops a:hover img {
@@ -2140,7 +2142,7 @@ section.vission_mission {
     position: absolute;
     width: 100%;
     transition: all 0.3s ease;
-    background: linear-gradient(180deg, #00000000 0%, #00000045 40%, #000000 50%, #0000000a 100%);
+    background: linear-gradient(180deg, #fff 50%, #fff5 50%, #fff 50%, #fffa 100%);
     z-index: 99;
   }
 
