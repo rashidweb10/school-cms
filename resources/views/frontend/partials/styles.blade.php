@@ -104,12 +104,8 @@
     margin-right: 4px;
 }
 
-.submenu img:hover {
-    filter: grayscale(0%) !important;
-}
-
-.submenu a:hover img {
-    filter: grayscale(100%) !important;
+.submenu li:hover img {
+    filter: brightness(0) invert(1) !important;
 }
 
 /* Nested Submenu */
